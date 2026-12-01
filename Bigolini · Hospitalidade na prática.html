@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bigolini · Hospitalidade na prática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a field guide for the Bigolini team: explained, concrete, ready to use
+   IDEA   a page of the Bigolini Brandbook used as the house's hospitality manual
+   PICTURE the five moments of the visit, each with the gesture, the line to say and the "nunca"
+   COLOUR Crema Burrata ground, Rosso and Verde atos, Ocra frames, Rosa Cipria for spoken lines
+   TYPE   Bodoni Moda (italic = voz da casa) + Jost
+   LAYOUT title over the moments band; seven atos, each explained then made usable */
+:root{color-scheme:light;--crema:#F7F1E6;--rosso:#A41E24;--verde:#1B3A39;--ocra:#D08C48;--rosa:#E8CCB2;--nero:#1C1A19;--mute:#5b5450;--line:#d9cbb6;--paper:rgba(255,255,255,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--crema);color:var(--nero);font:16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke='%23c9b89c' stroke-opacity='.22' stroke-width='.6'%3E%3Cpath d='M0 40 L38 52 L61 30 L104 47 L131 22 L170 41 L203 18 L240 35'/%3E%3Cpath d='M0 128 L29 117 L66 140 L92 121 L140 138 L171 112 L214 131 L240 120'/%3E%3Cpath d='M0 205 L45 196 L73 219 L118 201 L152 222 L190 199 L240 214'/%3E%3Cpath d='M61 30 L66 140 M131 22 L118 201 M203 18 L190 199 M38 52 L29 117 M171 112 L170 41'/%3E%3C/g%3E%3C/svg%3E")}
+a{color:var(--rosso)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(30px,4.5vw,60px)}
+.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--rosso);font-weight:500}
+.head span:last-child{color:var(--mute)}
+h1,h2,h3,h4{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,62px);color:var(--rosso);margin-top:26px}
+h1 em{font-style:italic;font-weight:400}
+.lead{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:clamp(20px,2.4vw,28px);line-height:1.3;margin:14px 0 8px;color:var(--verde)}
+.intro{max-width:78ch;color:var(--nero)}
+h3{font-size:clamp(23px,2.4vw,28px);color:var(--verde);margin:40px 0 10px}
+h3:first-child{margin-top:0}
+p{margin:0 0 12px;max-width:76ch}
+.k{font-weight:600;color:var(--verde)}
+.r{color:var(--rosso)}
+.small{font-size:14.5px;color:var(--mute)}
+.why{font-size:15px;color:var(--mute);border-left:2px solid var(--ocra);padding-left:12px;margin:10px 0 14px;max-width:76ch}
+.why b{color:var(--ocra);font-weight:600}
+.say{font-family:"Bodoni Moda",serif;font-style:italic;background:var(--rosa);padding:8px 12px;display:block;line-height:1.35;font-size:17px;color:var(--nero);margin:6px 0}
+.fascia{height:18px;background:
+linear-gradient(135deg,var(--rosso) 25%,transparent 25%) -9px 0/18px 18px,
+linear-gradient(225deg,var(--ocra) 25%,transparent 25%) -9px 0/18px 18px,
+linear-gradient(315deg,var(--verde) 25%,transparent 25%) 0 0/18px 18px,
+linear-gradient(45deg,var(--rosa) 25%,transparent 25%) 0 0/18px 18px;background-color:var(--crema)}
+/* moments picture */
+.formula{margin-top:26px;border:1.5px dotted var(--ocra);padding:20px clamp(12px,2.5vw,26px) 20px;background:rgba(255,255,255,.35)}
+.formula .cap{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--rosso);font-weight:500;margin-bottom:12px}
+.moms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mom{padding:15px 13px 14px;display:flex;flex-direction:column;gap:7px;background:var(--verde);color:#eef1ec}
+.mom.apex{background:var(--rosso);color:#fff6ee}
+.mom .t{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.mom h4{font-size:23px}
+.mom p{font-size:14.5px;line-height:1.42;margin:0}
+.mom .q{font-family:"Bodoni Moda",serif;font-style:italic;font-size:15.5px;line-height:1.3;opacity:.95}
+.mom .no{margin-top:auto;padding-top:8px;border-top:1px dotted currentColor;font-size:13.5px;opacity:.9}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:5;background:var(--crema);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:12px;white-space:nowrap;font-size:14px}
+nav.toc a{flex:none;text-decoration:none;color:var(--verde);font-weight:500}
+nav.toc a:hover{color:var(--rosso)}
+/* atos */
+.ato{color:#fff6ee;padding-block:clamp(26px,3.5vw,44px)}
+.ato.ro{background:var(--rosso)}.ato.ve{background:var(--verde)}
+.ato .n{font-size:13px;letter-spacing:.32em;text-transform:uppercase;opacity:.85}
+.ato h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1.08;margin:8px 0 6px}
+.ato p{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(17px,1.9vw,21px);margin:0;max-width:62ch;opacity:.95}
+/* blocks */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--paper);border-top:3px solid var(--ocra);padding:16px 18px}
+.card h4{font-size:22px;color:var(--rosso);margin-bottom:2px}
+.card .sub{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ocra);font-weight:600;margin-bottom:8px}
+.card p{font-size:15.5px;margin:0 0 8px}
+.card p:last-child{margin-bottom:0}
+.frame{border:1.5px dotted var(--ocra);padding:16px 18px;background:rgba(255,255,255,.35)}
+.frame h4{font-family:Jost,sans-serif;font-weight:600;color:var(--rosso);font-size:15.5px;margin-bottom:6px}
+.frame p:last-child,.frame ul:last-child{margin-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--verde)}
+.steps div{padding:15px 17px;border-right:1.5px solid var(--verde);background:var(--paper)}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:21px;color:var(--verde)}
+.steps .c{font-size:13px;color:var(--ocra);font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.steps p{font-size:15px;margin:0 0 6px}
+.clock{list-style:none;margin:0;padding:0}
+.clock li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dotted var(--ocra);font-size:15.5px}
+.clock li>span{font-family:"Bodoni Moda",serif;font-size:19px;color:var(--rosso);white-space:nowrap}
+.clock li b{color:var(--verde)}
+ul.plain{padding-left:20px;margin:0 0 12px;max-width:76ch}
+ul.plain li{margin-bottom:6px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.five div{background:var(--paper);border-top:3px solid var(--rosso);padding:13px 14px;font-size:14.5px;line-height:1.42}
+.five b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:21px;color:var(--rosso);margin-bottom:4px}
+.five .say{font-size:15px;padding:6px 9px}
+.scroll{overflow-x:auto;margin:10px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;background:var(--paper)}
+th{font-weight:600;text-align:left;color:var(--verde);border-bottom:2px solid var(--verde);padding:9px 10px;vertical-align:bottom}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:500}
+td em{font-family:"Bodoni Moda",serif;font-size:16px}
+.num{white-space:nowrap}
+/* role-play */
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--rosso)}
+.method div{padding:16px 18px;border-right:1.5px solid var(--rosso);background:var(--paper)}
+.method div:last-child{border-right:0}
+.method b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:22px;color:var(--rosso)}
+.method .m{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ocra);font-weight:600}
+.method p{font-size:15px;margin:6px 0 0}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.roles div{background:var(--paper);padding:12px 14px;font-size:15px;border-left:3px solid var(--verde)}
+.roles b{color:var(--verde)}
+.rp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.rpc{background:#fffaf3;border:1.5px dotted var(--ocra);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.rpc .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rpc .top span{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ocra);font-weight:600}
+.rpc h4{font-size:21px;color:var(--rosso)}
+.rpc p{font-size:15px;margin:0}
+.rpc .lbl{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);font-weight:600;display:block;margin-bottom:2px}
+.rpc ol{margin:0;padding-left:20px;font-size:15px}
+.rpc ol li{margin-bottom:3px}
+.rpc .err{font-size:14.5px;color:var(--rosso);border-top:1px dotted var(--line);padding-top:8px}
+.check{list-style:none;padding:0;margin:0}
+.check li{position:relative;padding:7px 0 7px 26px;border-bottom:1px dotted var(--line);font-size:15.5px}
+.check li::before{content:"";position:absolute;left:3px;top:14px;width:11px;height:11px;border:1.5px solid var(--rosso);transform:rotate(45deg)}
+.agenda{list-style:none;padding:0;margin:0}
+.agenda li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px dotted var(--ocra)}
+.agenda li>span{font-family:"Bodoni Moda",serif;font-size:20px;color:var(--rosso);white-space:nowrap}
+.agenda b{color:var(--verde);display:block}
+.agenda p{margin:2px 0 0;font-size:15.5px}
+footer{background:var(--verde);color:#e9ede8;font-size:14px}
+footer a{color:#f3d9c3}
+@media(max-width:900px){.moms,.five{grid-template-columns:repeat(2,minmax(0,1fr))}.moms .mom:last-child,.five div:last-child{grid-column:1/-1}.g3,.method,.roles{grid-template-columns:1fr}.method div{border-right:0;border-bottom:1.5px solid var(--rosso)}.method div:last-child{border-bottom:0}.rp{grid-template-columns:1fr}}
+@media(max-width:600px){.g2,.steps,.moms,.five{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1.5px solid var(--verde)}.steps div:last-child{border-bottom:0}.agenda li{grid-template-columns:72px minmax(0,1fr)}table{font-size:13.5px}th,td{padding:7px 4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ocra);font-weight:600}}
+@media print{nav.toc{display:none}body{background-image:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="head"><span>Bigolini · Hospitalidade</span><span>SKEMA Consultoria Jr. · dezembro de 2026</span></div>
+  <h1>Hospitalidade Bigolini: <em>o guia da casa</em></h1>
+  <p class="lead">Receber como numa casa italiana, com o calor e a memória de Minas.</p>
+  <p class="intro">Este guia transforma a Pesquisa de Hospitalidade e as Referências de Treinamento em práticas prontas para o Botânico: o que a equipe faz em cada momento da visita, os rituais de todo turno, como agir quando algo dá errado e como treinar tudo isso com role-play. Cada prática traz o que é, como fazer, um exemplo e por que funciona. O Dionísio, citado ao longo do guia, é o sistema de reservas e cadastro de clientes que a casa já usa.</p>
+
+  <div class="formula" aria-label="Os cinco momentos da visita">
+    <div class="cap">Os cinco momentos da visita · o ápice em vermelho</div>
+    <div class="moms">
+      <div class="mom"><span class="t">1</span><h4>Chegada</h4><p>O maître recebe na porta, cumprimenta, se apresenta, confirma o nome da reserva e conduz à mesa. Na mesa, apresenta o garçom que vai atender.</p><p class="no">Nunca: cliente esperando na porta sem que ninguém fale com ele.</p></div>
+      <div class="mom"><span class="t">2</span><h4>Acomodação e pedido</h4><p>O garçom se apresenta pelo nome, serve água e algo da casa antes do pedido, pergunta sobre alergias e se o cliente tem horário. Sugere a partir do que o cliente gosta.</p><p class="no">Nunca: anotar o pedido sem perguntar sobre alergias.</p></div>
+      <div class="mom apex"><span class="t">3 · ápice</span><h4>Serviço dos pratos</h4><p>Cada prato chega com uma frase curta sobre o que é e de onde vem. A charcutaria é fatiada à vista. A equipe acompanha a mesa de longe e só se aproxima quando há sinal.</p><p class="no">Nunca: interromper a conversa a cada minuto para perguntar se está tudo bem.</p></div>
+      <div class="mom"><span class="t">4</span><h4>Fechamento da conta</h4><p>No jantar, a conta só vem quando o cliente pede; no almoço, fica pronta para sair rápido. É conferida antes de ir à mesa e entregue a quem convidou.</p><p class="no">Nunca: levar a conta sem pedido ou com erro.</p></div>
+      <div class="mom"><span class="t">5</span><h4>Despedida</h4><p>Quem atendeu serve o café da casa. O maître acompanha até a porta e se despede pelo nome. Depois, a visita é registrada no Dionísio.</p><p class="no">Nunca: despedida feita só pelo caixa.</p></div>
+    </div>
+  </div>
+</header>
+
+<div class="fascia" style="margin-top:40px"></div>
+<nav class="toc" aria-label="Seções"><div class="wrap">
+  <a href="#vibe">I · A vibe da casa</a>
+  <a href="#turno">II · Rituais de todo turno</a>
+  <a href="#apice">III · Ápice e despedida</a>
+  <a href="#falha">IV · Quando algo dá errado</a>
+  <a href="#roleplay">V · Treinar com role-play</a>
+  <a href="#equipe">VI · Formar a equipe</a>
+</div></nav>
+
+<!-- I -->
+<section class="ato ro" id="vibe"><div class="wrap"><div class="n">Ato I</div><h2>A vibe italiana do Bigolini, em BH</h2><p>A Itália ensina a receber como em casa. Minas ensina a oferecer sem ser pedido e a ganhar a confiança aos poucos.</p></div></section>
+<section class="band"><div class="wrap">
+  <p>A pesquisa mostra que, para os italianos, a boa acolhida é feita de gestos simples: o aperto de mão (63%), o clima de família (58%), o cheiro de café fresco (46%). Em Minas, receber é oferecer algo da casa: o pão de queijo é o que 77,5% oferecem a uma visita. E o cliente de BH é fiel, mas leva a falha para o lado pessoal. O Bigolini junta as duas coisas em cinco atitudes que toda a equipe precisa conhecer.</p>
+
+  <div class="g3" style="margin-top:18px">
+    <div class="card"><div class="sub">Padrone di casa</div><h4>Um anfitrião presente</h4><p>Na Itália, quem recebe é o dono da casa, como a família Santini no Dal Pescatore, três estrelas Michelin desde 1996. No Bigolini, esse papel é do maître: ele recebe, conhece os clientes e fala em nome da casa quando os sócios não estão.</p><p class="small">Na prática: o maître está na porta na chegada e na saída de cada mesa do jantar.</p></div>
+    <div class="card"><div class="sub">Convivialità</div><h4>A mesa é para ficar</h4><p>A mesa italiana é lugar de pertencer e demorar. Ninguém apressa o cliente, ninguém leva a conta sem pedido. No almoço de semana, a equipe pergunta na chegada se o cliente tem horário e ajusta o ritmo.</p><p class="small">Na prática: no jantar, a conta só vem quando pedida.</p></div>
+    <div class="card"><div class="sub">Bella figura</div><h4>Cuidado com cada detalhe</h4><p>Causar boa impressão é uma forma de respeito: uniforme impecável, mesa posta, aparador em ordem. Em BH, higiene, qualidade e atendimento são os primeiros critérios para escolher restaurante.</p><p class="small">Na prática: checagem de mesa e uniforme no fim do pré-turno.</p></div>
+    <div class="card"><div class="sub">Sprezzatura</div><h4>Excelência sem exibição</h4><p>O italiano esconde o esforço para que a excelência pareça natural. Combina com o mineiro, que é comedido e desconfia de quem se exibe. A equipe responde o que foi perguntado, com segurança e sem dar aula.</p><p class="small">Na prática: uma frase por prato, não um discurso.</p></div>
+    <div class="card"><div class="sub">O jeito mineiro</div><h4>Oferecer sem ser pedido</h4><p>Em Minas, a hospitalidade se prova no que se oferece antes do pedido. No Bigolini, isso é a focaccia do dia na chegada e o café da casa na despedida, para todas as mesas.</p><p class="small">Na prática: ninguém senta sem receber algo da casa.</p></div>
+    <div class="card"><div class="sub">O cliente de BH</div><h4>Confiança visita a visita</h4><p>O cliente de BH volta muito e conta para os amigos, para o bem e para o mal. A intimidade cresce a cada visita, e quem dá o ritmo é sempre o cliente, nunca a equipe.</p><p class="small">Na prática: "senhor" e "senhora" até o cliente abrir a porta.</p></div>
+  </div>
+
+  <h3>A casa muda ao longo do dia</h3>
+  <p>O Botânico recebe públicos diferentes. A hospitalidade é a mesma; o ritmo muda.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Turno</th><th>Quem vem</th><th>O ritmo</th><th>O que a equipe faz</th></tr></thead>
+    <tbody>
+      <tr><td>Café da manhã · sábado e domingo</td><td>Famílias, casais, gente sem pressa</td><td>Lento e acolhedor</td><td>Cheiro de café na abertura, armário pronto para crianças, nenhuma pressa em virar a mesa</td></tr>
+      <tr><td>Almoço de semana · ticket de R$ 130</td><td>Executivos, inclusive do Nubank em frente</td><td>Preciso</td><td>Perguntar o horário na chegada, prato no tempo combinado, conta rápida quando pedida, calor curto e certeiro</td></tr>
+      <tr><td>Jantar</td><td>Comemorações e clientes frequentes</td><td>Com tempo, o anfitrião presente</td><td>Maître na porta, o fatiamento à vista como ápice, quintas de trufa e ostras, despedida com café</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>A relação cresce a cada visita</h3>
+  <div class="steps">
+    <div><span class="c">Primeira visita</span><b>Apresentar a casa</b><p>Tratar por "senhor" e "senhora". Apresentar a casa em uma frase, perguntar o nome, anotar duas preferências no Dionísio.</p><span class="say">É a primeira vez de vocês aqui? Tudo o que sai da cozinha é feito na casa, da massa à charcutaria.</span></div>
+    <div><span class="c">Da segunda visita em diante</span><b>Lembrar</b><p>Chamar pelo nome. Lembrar uma preferência sem perguntar. Não repetir a apresentação da casa.</p><span class="say">Água com gás, como da última vez?</span></div>
+    <div><span class="c">Frequente · 4 visitas em 90 dias</span><b>Casa de amigo</b><p>O maître cumprimenta com aperto de mão. Um dos sócios passa na mesa quando está na casa. A cozinha atende um pedido fora do cardápio.</p><span class="say">O Simone pediu para separar o tinto que o senhor gostou.</span></div>
+  </div>
+  <p class="why"><b>Por quê:</b> o perfil de cliente da Union Square Hospitality guarda preferências e até falhas anteriores; César Ritz dizia que o anfitrião deve lembrar para oferecer o que o cliente gosta quando volta. Quem traz convidados deve sair valorizado diante deles: cumprimente quem convidou pelo nome e leve a conta a ele.</p>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="frame"><h4>Italiano na fala: só estas palavras</h4><p>A língua da casa é o português. O italiano entra nos nomes dos pratos e em seis expressões que toda a equipe treina até soar natural: <em>buongiorno</em>, <em>buonasera</em>, <em>benvenuti</em>, <em>buon appetito</em>, <em>grazie</em>, <em>a presto</em>. Sem sotaque imitado.</p></div>
+    <div class="frame"><h4>O café da despedida</h4><p>Servido a todas as mesas do jantar, e no almoço aos frequentes e a quem comemora. Quem atendeu a mesa serve, com xícara aquecida. É o ponto em que a Itália e Minas concordam, e fecha a visita com um gesto da casa.</p></div>
+  </div>
+</div></section>
+
+<!-- II -->
+<section class="ato ve" id="turno"><div class="wrap"><div class="n">Ato II</div><h2>Rituais de todo turno</h2><p>Ser referência não depende de um gesto grandioso, e sim de um sistema que repete o cuidado todas as noites.</p></div></section>
+<section class="band"><div class="wrap">
+  <div class="g2">
+    <div>
+      <h3>Pré-turno de 15 minutos</h3>
+      <p>Uma reunião em pé antes de cada serviço, conduzida pelo maître, com salão, bar e recepção. A cozinha participa dos três primeiros minutos. Já cabe na hora de preparo prevista no cronograma de treinamentos.</p>
+      <ul class="clock">
+        <li><span>0–3</span><div><b>Quem vem hoje.</b> A lista do Dionísio: alergias e restrições (a cozinha repete em voz alta), crianças, aniversários e se a ocasião é surpresa.</div></li>
+        <li><span>3–6</span><div><b>Quem já conhecemos.</b> Os frequentes do turno: nome, preferências e qualquer falha da visita anterior.</div></li>
+        <li><span>6–8</span><div><b>O que muda hoje.</b> Massa do dia, o que faltou, trufa e ostras às quintas, a sugestão da casa.</div></li>
+        <li><span>8–13</span><div><b>Uma cena de role-play.</b> Uma situação difícil encenada por dois e comentada por todos, como explicado no Ato V.</div></li>
+        <li><span>13–15</span><div><b>Quem cuida do quê.</b> Responsável por alergias e pelo armário no turno; checagem de uniforme e mesas.</div></li>
+      </ul>
+      <p class="why"><b>Por quê:</b> é o line-up do Ritz-Carlton, 15 minutos no início de cada turno, somado à escuta da equipe do Tuju, eleito o restaurante mais hospitaleiro do mundo em 2026.</p>
+    </div>
+    <div>
+      <h3>Fechamento de 5 minutos</h3>
+      <p>No fim do turno, o maître faz uma pergunta só, a cada pessoa:</p>
+      <span class="say" style="font-size:21px">O que você percebeu hoje?</span>
+      <p style="margin-top:10px">O que for sobre um cliente vai para o perfil dele no Dionísio. O que for sobre a operação vira assunto do pré-turno seguinte ou uma nova situação para o role-play.</p>
+
+      <h3>Depois de cada visita: o Dionísio</h3>
+      <p>O garçom conta ao maître; o maître registra antes de ir embora. Cinco campos, nada mais:</p>
+      <ul class="plain">
+        <li><span class="k">Preferências:</span> água, mesa, vinho ou drink, ponto, o que não gosta.</li>
+        <li><span class="k">Com quem veio</span> e a ocasião.</li>
+        <li><span class="k">Falha,</span> se houve, e como foi resolvida.</li>
+        <li><span class="k">Um detalhe pessoal</span> que o próprio cliente contou.</li>
+        <li><span class="k">Próxima data importante,</span> se ele disse.</li>
+      </ul>
+      <div class="frame"><h4>Exemplo de registro</h4><p>"Paulo Mendes. Água com gás, mesa da janela, tinto leve. Veio com a esposa, aniversário de casamento. Massa atrasou 10 min, ganhou sobremesa. Filha estuda em Milão. Volta em março para o aniversário dele."</p></div>
+    </div>
+  </div>
+
+  <h3>Armário de hospitalidade</h3>
+  <p>Um armário perto do salão, com itens para oferecer quando a equipe nota um sinal, antes de o cliente pedir. O Tuju faz isso; a Eleven Madison Park deixava um kit à mão para que qualquer pessoa pudesse criar um momento. Montagem estimada em R$ 1.500 a R$ 3.000; um responsável por turno repõe e confere.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Item</th><th>Sinal que a equipe observa</th><th>Como oferecer</th></tr></thead>
+    <tbody>
+      <tr><td>Manta</td><td>Cliente se encolhendo, braços cruzados, perto do ar-condicionado</td><td>Deixar dobrada no encosto, sem perguntar se está com frio</td></tr>
+      <tr><td>Óculos de leitura e lupa</td><td>Cliente afastando ou aproximando o cardápio</td><td>"Temos óculos de leitura, se ajudar."</td></tr>
+      <tr><td>Carregador de celular</td><td>Celular sem bateria ou cliente procurando tomada</td><td>Levar à mesa já com o cabo certo</td></tr>
+      <tr><td>Material de desenho e cadeirinha</td><td>Reserva com criança; criança inquieta</td><td>Deixar na mesa antes de a família sentar</td></tr>
+      <tr><td>Kit de emergência</td><td>Pedido discreto, acidente com roupa</td><td>Entregar em mãos, sem comentar</td></tr>
+      <tr><td>Guarda-chuva da casa</td><td>Chuva na hora da saída</td><td>Oferecer na porta, sem pedir devolução</td></tr>
+      <tr><td>Cartão e caneta</td><td>Ocasião registrada na reserva</td><td>Um bilhete à mão da equipe, junto com a sobremesa</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- III -->
+<section class="ato ro" id="apice"><div class="wrap"><div class="n">Ato III</div><h2>O ápice e a despedida</h2><p>Lembramos o momento mais intenso e o final de uma experiência, não a média.</p></div></section>
+<section class="band"><div class="wrap">
+  <p>O ápice é o ponto alto da visita: o momento que o cliente comenta na mesa e conta para os amigos depois. A pesquisa de Kahneman mostra que a lembrança de uma experiência se forma pelo momento mais forte e pelo final, não pela média. Por isso a casa escolhe um ponto alto e cuida da despedida com o mesmo rigor.</p>
+  <div class="g2">
+    <div class="card"><div class="sub">O ápice</div><h4>A charcutaria cortada na frente do cliente</h4>
+      <p>O Bigolini cura a própria charcutaria (guanciale, prosciutto) numa sala de vidro que o cliente vê do salão. O ápice é transformar o corte dessas peças num pequeno momento: quando uma mesa pede a charcutaria, ela é fatiada na hora, à vista, e chega à mesa com a história da peça.</p>
+      <ol style="margin:0 0 10px;padding-left:20px;font-size:15.5px">
+        <li>O garçom anota a charcutaria e avisa a mesa: ela vai ser cortada agora, ali na frente.</li>
+        <li>O responsável pela praça de entrada pega a peça na sala de cura e fatia na fatiadora, à vista do salão.</li>
+        <li>Ele mesmo, ou o garçom, leva o prato e diz o nome da peça e quanto tempo ela curou na casa.</li>
+        <li>Se a mesa quiser, pode ir até o vidro ver as peças curando.</li>
+      </ol>
+      <span class="say">Este é o guanciale da casa. Ele curou sessenta dias aqui, naquela sala de vidro.</span>
+      <p class="small">Por que este momento: é o "feito aqui, do zero" acontecendo diante do cliente, já está previsto na operação (sala de cura com vidro e fatiamento à vista) e é o que a pessoa conta depois. Quem não pede a charcutaria também vê o corte e a sala de cura do salão. Treino: quem fatia pratica no role-play como conversar com o cliente sem parar o trabalho.</p></div>
+    <div class="card"><div class="sub">A despedida</div><h4>Café, nome e porta</h4><p>O café da casa servido por quem atendeu. Na saída, o maître acompanha até a porta, agradece pelo nome e menciona algo da visita. Em aniversários e ocasiões registradas na reserva, um bilhete escrito à mão pela equipe.</p>
+      <span class="say">Obrigado, senhor Paulo. Feliz aniversário de casamento. A presto.</span>
+      <p class="small">Depois: o registro no Dionísio fecha a visita e prepara a próxima.</p></div>
+  </div>
+</div></section>
+
+<!-- IV -->
+<section class="ato ve" id="falha"><div class="wrap"><div class="n">Ato IV</div><h2>Quando algo dá errado</h2><p>O cliente vai contar a falha. O objetivo é que ele conte também como a casa resolveu.</p></div></section>
+<section class="band"><div class="wrap">
+  <p>O cliente de BH é fiel, e por isso uma falha mal resolvida pesa mais: quanto mais forte a relação, maior a sensação de desconsideração, e uma segunda falha amplia o dano. O protocolo do Bigolini junta os cinco passos de Danny Meyer, o método LEARN do Ritz-Carlton e a regra do Brandbook: reconhecer, resolver, não justificar.</p>
+  <div class="five">
+    <div><b>1 · Ouvir</b>Sem interromper, olhando para o cliente, até ele terminar.<span class="say">Entendo. Me conte o que aconteceu.</span></div>
+    <div><b>2 · Reconhecer</b>O sentimento dele, sem explicar o motivo do erro.<span class="say">O senhor tem toda a razão de estar chateado.</span></div>
+    <div><b>3 · Pedir desculpas</b>Em nome da casa, uma vez, sem culpar ninguém.<span class="say">Peço desculpas, isso não é o que queremos para o senhor.</span></div>
+    <div><b>4 · Resolver</b>Na hora, por quem está mais perto. O maître é chamado em seguida.<span class="say">Já estou pedindo um prato novo, sai em dez minutos.</span></div>
+    <div><b>5 · Registrar</b>No Dionísio: o que houve e como foi resolvido, para nunca se repetir.<span class="say">Obrigado por nos avisar.</span></div>
+  </div>
+  <div class="g2" style="margin-top:18px">
+    <div class="frame"><h4>O que nunca se diz, e o que dizer no lugar</h4>
+      <ul class="plain">
+        <li>"Não é comigo." → <em>"Vou resolver agora."</em></li>
+        <li>"A cozinha errou." → <em>"Nós erramos."</em></li>
+        <li>"Sempre foi assim." → <em>"Vou ver o que podemos fazer."</em></li>
+        <li>"Calma." → <em>"O senhor tem razão."</em></li>
+      </ul>
+    </div>
+    <div class="frame"><h4>O último capítulo</h4><p>Depois de resolver, um gesto a mais antes da saída: uma sobremesa, uma taça, o café com algo da casa. O maître passa na mesa. Se o cliente é frequente, o maître manda uma mensagem no dia seguinte, e a próxima visita começa com o pré-turno avisando o que aconteceu.</p></div>
+  </div>
+</div></section>
+
+<!-- V -->
+<section class="ato ro" id="roleplay"><div class="wrap"><div class="n">Ato V</div><h2>Treinar com role-play</h2><p>Ensaiar os momentos difíceis antes que aconteçam com o cliente.</p></div></section>
+<section class="band"><div class="wrap">
+  <p>As referências de treinamento mostram dois modelos que funcionam. O <span class="k">Ritz-Carlton de Guangzhou</span> transformou reclamações reais em 66 cartões de cena usados nas reuniões diárias, e a satisfação dos hóspedes subiu 47,6% segundo a gestão. A <span class="k">Best Western</span> treina em três fases (preparar, simular, conversar depois) e os hotéis participantes tiveram de 2% a 5% mais satisfação, enquanto os outros ficaram estáveis. O Bigolini usa os dois, sem tecnologia: fichas impressas, a própria equipe e o maître como condutor.</p>
+
+  <h3>Como funciona uma sessão</h3>
+  <p>Uma sessão dura cerca de dez minutos e trabalha uma situação por vez. O maître conduz; não é prova nem bronca, é ensaio.</p>
+  <div class="method">
+    <div><span class="m">1 · Preparar · 2 min</span><b>Apresentar a situação</b><p>O maître lê a situação em voz alta: onde acontece, quem é o cliente, o que ele diz. Depois lembra o padrão esperado, que são os cinco momentos da visita ou os cinco passos de quando algo dá errado.</p></div>
+    <div><span class="m">2 · Simular · 3 min</span><b>Encenar</b><p>Dois da equipe encenam: um atende, outro faz o cliente. Quem faz o cliente reage ao que ouve, como na vida real: se a resposta for fria ou defensiva, ele insiste ou se irrita.</p></div>
+    <div><span class="m">3 · Conversar · 5 min</span><b>A conversa depois</b><p>Três perguntas a quem atendeu e a quem observou: o que funcionou? O que mais poderia ter sido dito? O que você faria diferente? O maître fecha dizendo como a casa quer que aquela situação seja resolvida.</p></div>
+  </div>
+  <div class="roles">
+    <div><b>Quem atende</b> pratica o comportamento. O papel roda a cada sessão, para que todos passem pelas situações.</div>
+    <div><b>Quem faz o cliente</b> segue a situação descrita e reage de verdade ao atendimento que recebe.</div>
+    <div><b>Quem observa</b> (o resto da equipe) presta atenção em quatro coisas: o nome do cliente, o tom, a solução e o registro no Dionísio.</div>
+  </div>
+
+  <div class="g2" style="margin-top:22px">
+    <div class="frame"><h4>Como se monta uma situação</h4><p>Cada situação é escrita numa ficha curta com quatro partes:</p>
+      <ul class="plain">
+        <li><span class="k">A situação:</span> onde e quando acontece, em uma ou duas frases.</li>
+        <li><span class="k">O que o cliente diz:</span> a frase que abre a cena.</li>
+        <li><span class="k">O que se espera:</span> três passos de como a casa resolve.</li>
+        <li><span class="k">O erro comum:</span> a reação que a equipe deve evitar.</li>
+      </ul>
+    </div>
+    <div class="frame"><h4>De onde vêm as situações</h4><p>Como no Ritz-Carlton de Guangzhou, as situações saem do que acontece de verdade na casa:</p>
+      <ul class="plain">
+        <li>Os momentos críticos da jornada do cliente: alergia que não chega à cozinha, surpresa revelada, reserva não lançada.</li>
+        <li>O que aparece no fechamento do turno ("o que você percebeu hoje?").</li>
+        <li>As falhas registradas no Dionísio e as avaliações on-line.</li>
+      </ul>
+      <p>Uma vez por mês, o maître escreve situações novas a partir do que aconteceu no mês.</p>
+    </div>
+  </div>
+  <p class="why"><b>Onde entra:</b> uma situação por pré-turno (minutos 8 a 13), as mais difíceis nos encontros de improviso quinzenais do cronograma, e várias seguidas nos dois jantares-teste antes da abertura. O objetivo é perceber e reagir, não interpretar um personagem: fingir emoção desgasta a equipe.</p>
+</div></section>
+
+<!-- VI -->
+<section class="ato ve" id="equipe"><div class="wrap"><div class="n">Ato VI</div><h2>Formar a equipe</h2><p>Treinamento ensina procedimentos. O calor genuíno depende de quem se contrata e de como a equipe é cuidada.</p></div></section>
+<section class="band"><div class="wrap">
+  <h3>1. Contratar pela atitude</h3>
+  <p>Há 25 vagas abertas e a rotatividade já é alta. Danny Meyer contrata por um perfil 51% emocional e 49% técnico: a técnica se treina, o resto se seleciona. Use estas seis perguntas em toda entrevista de salão, bar e recepção, e um turno de experiência pago, observando como o candidato trata os colegas.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>O que se busca</th><th>Pergunta</th><th>Uma boa resposta mostra</th></tr></thead>
+    <tbody>
+      <tr><td>Calor otimista</td><td><em>"Conte um dia ruim no trabalho. Como você terminou o turno?"</em></td><td>Que ele se recupera e não desconta no cliente</td></tr>
+      <tr><td>Curiosidade</td><td><em>"O que você aprendeu sozinho no último ano?"</em></td><td>Vontade de aprender sem ser mandado</td></tr>
+      <tr><td>Empatia</td><td><em>"Conte uma vez em que percebeu o que alguém precisava antes de pedir."</em></td><td>Um exemplo concreto, com detalhe</td></tr>
+      <tr><td>Atenção ao detalhe</td><td>Dois minutos no salão, depois: <em>"o que você notou?"</em></td><td>Detalhes reais: uma mesa torta, uma luz, um cliente</td></tr>
+      <tr><td>Integridade</td><td><em>"Conte um erro seu que ninguém viu. O que você fez?"</em></td><td>Que ele assume, sem culpar outros</td></tr>
+      <tr><td>Autoconsciência</td><td><em>"O que um colega diria que você precisa melhorar?"</em></td><td>Uma resposta honesta, não "sou perfeccionista"</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2. O dia de imersão</h3>
+  <p>Na semana S-3 do cronograma de treinamentos, toda a equipe junta (incluindo cozinha, limpeza e administrativo) passa por um encontro de abertura com Gabriela e Simone. Quem entrar depois faz o mesmo encontro em versão curta, com o maître.</p>
+  <ul class="agenda">
+    <li><span>20 min</span><div><b>Apresentar a casa</b><p>Os sócios contam a história do Bigolini, o que querem que o cliente sinta e a frase-guia: receber como numa casa italiana, com o calor e a memória de Minas.</p></div></li>
+    <li><span>35 min</span><div><b>Mostrar o ofício</b><p>Demonstração de massa fresca e da câmara de cura: o que faz o Bigolini diferente e o que cada um vai contar ao cliente.</p></div></li>
+    <li><span>40 min</span><div><b>Percorrer a operação</b><p>Visita por cozinha, salão, bar e apoio: o que cada área entrega e de quem depende.</p></div></li>
+    <li><span>30 min</span><div><b>Viver os cinco momentos</b><p>A equipe é recebida como cliente: chegada, algo da casa, o fatiamento, a despedida com café. Depois, a primeira sessão de role-play.</p></div></li>
+    <li><span>20 min</span><div><b>Combinar a rotina</b><p>Pré-turno, fechamento, Dionísio, armário e como pedir ajuda.</p></div></li>
+  </ul>
+  <p class="why"><b>Aproveitar a experiência da casa:</b> uma visita de parte da equipe ao Pasta Lab para observar a organização dos postos, e um profissional experiente de SP em BH para demonstrações antes da abertura, adaptando ao jeito Bigolini o que funcionar.</p>
+
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <h3>3. Cinco turnos até a autonomia</h3>
+      <p>Para quem entrar no salão ou no bar depois da abertura (modelo do Burtons, onde a maioria conclui em até duas semanas). Cada turno tem um padrinho e termina com o checklist assinado por ele e pelo maître.</p>
+      <ul class="clock">
+        <li><span>1</span><div><b>Observar.</b> Acompanha o padrinho e aprende os cinco momentos.</div></li>
+        <li><span>2</span><div><b>Apoiar.</b> Cuida de bebidas, pão, água e tarefas de apoio.</div></li>
+        <li><span>3</span><div><b>Participar.</b> Recebe clientes com o padrinho ao lado.</div></li>
+        <li><span>4</span><div><b>Conduzir.</b> Faz o serviço completo; o padrinho só observa.</div></li>
+        <li><span>5</span><div><b>Operar.</b> Atende duas a três mesas sob supervisão.</div></li>
+      </ul>
+      <p class="small" style="margin-top:8px">Na cozinha: plano individual de uma página e rodízio pelas praças (Le Manoir), assinado pelo sub chefe com o Simone.</p>
+    </div>
+    <div>
+      <h3>4. A mesa de teste e o certificado</h3>
+      <p>Nos dois jantares-teste antes da abertura, cada pessoa do salão atende a mesa em que estão o maître e um dos sócios, como numa mesa real. Recebe o certificado da função quem cumpre os dez itens:</p>
+      <ul class="check">
+        <li>Recebe em até um minuto e se apresenta pelo nome</li>
+        <li>Serve algo da casa antes do pedido</li>
+        <li>Pergunta sobre alergias e restrições</li>
+        <li>Apresenta o prato com uma frase sobre a origem</li>
+        <li>Sabe os alergênicos dos pratos do dia</li>
+        <li>Lê a mesa: presença quando querem conversa, discrição quando não</li>
+        <li>Não leva a conta sem pedido</li>
+        <li>Entrega a conta a quem convidou</li>
+        <li>Serve o café e se despede pelo nome</li>
+        <li>Registra a visita no Dionísio</li>
+      </ul>
+      <p class="small" style="margin-top:8px">Depois do certificado, conversas com o maître aos 30, 60 e 90 dias: dúvidas, autonomia e adaptação.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="fascia"></div>
+<footer class="band"><div class="wrap">
+  <p>Feito a partir da Pesquisa de Hospitalidade, das Referências de Treinamento e do Cronograma de Treinamentos por Função (SKEMA, nov/2026), com o Brandbook 2026. Nomes de clientes nos exemplos são fictícios. A SKEMA recomenda; a execução é da casa. Fontes e referências completas na <a href="https://claude.ai/artifact/WK8aGNMzyaMBHgdD8jqrtq">versão de trabalho</a>.</p>
+</div></footer>
+</body>
+</html>
